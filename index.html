@@ -9,10 +9,14 @@
   <!-- Replace this placeholder domain with the live website address before publishing. -->
   <link rel="canonical" href="https://www.luxeautodetailing.example/">
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%236E1F2B'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23fff'%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171B1F'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23F7F5F0'%3EL%3C/text%3E%3C/svg%3E">
 
   <!-- Marks the page as JavaScript-enabled so the mobile menu can collapse. -->
   <script>document.documentElement.classList.add('js');</script>
+  <!-- Fonts: Manrope (headings, brand) and Inter (body, navigation). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;700;800&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
 
@@ -69,9 +73,8 @@
 
     <!-- Section 02: Hero (above the fold) -->
     <section class="hero" aria-labelledby="page-title">
-      <div class="container">
-        <div class="hero__split">
-
+      <div class="hero__stage">
+        <div class="container hero__inner">
           <div class="hero__content">
             <div class="meta">
               <nav aria-label="Breadcrumb">
@@ -97,32 +100,33 @@
             </div>
           </div>
 
-          <div class="hero__media">
-            <figure class="hero__figure">
-              <img
-                src="images/hero-detailed-car.svg"
-                alt="A professionally detailed vehicle with a clean, glossy finish"
-                width="1200" height="960"
-                fetchpriority="high">
-            </figure>
-            <dl class="facts">
-              <div class="facts__item">
-                <dt>Covers</dt>
-                <dd>Inside and out</dd>
-              </div>
-              <div class="facts__item">
-                <dt>Main stages</dt>
-                <dd>3</dd>
-              </div>
-              <div class="facts__item">
-                <dt>Different from</dt>
-                <dd>A regular car wash</dd>
-              </div>
-            </dl>
-          </div>
-
+          <dl class="facts">
+            <div class="facts__item">
+              <dt>Covers</dt>
+              <dd>Inside and out</dd>
+            </div>
+            <div class="facts__item">
+              <dt>Main stages</dt>
+              <dd>3</dd>
+            </div>
+            <div class="facts__item">
+              <dt>Different from</dt>
+              <dd>A regular car wash</dd>
+            </div>
+          </dl>
         </div>
 
+        <div class="hero__media">
+          <img
+            src="images/hero-detailed-car.svg"
+            alt="Placeholder artwork for a photograph of a professionally detailed vehicle"
+            width="1200" height="960"
+            fetchpriority="high"
+            decoding="async">
+        </div>
+      </div>
+
+      <div class="container">
         <nav class="jump" aria-labelledby="jump-label">
           <p class="jump__label" id="jump-label">In this article</p>
           <ul class="jump__list">

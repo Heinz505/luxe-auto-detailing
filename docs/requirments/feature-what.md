@@ -7,7 +7,7 @@
 **Primary Query:** What is car detailing?  
 **Search Intent:** Informational  
 **Priority:** High — Above-the-fold experience  
-**Revision:** 3 (original structure kept; changes marked in Section 12)
+**Revision:** 4 (original structure kept; changes marked in Section 12)
 
 ---
 
@@ -33,7 +33,7 @@ The design should communicate a premium automotive detailing business while rema
 
 - **Graded:** the above-the-fold Figma designs (desktop and mobile), with a short design-decision note.
 - **Portfolio extra:** the HTML/CSS page beneath the hero, built to look complete without being long.
-- **Figma frames:** `What – Desktop` (1440) and `What – Mobile` (390). Named layers, Auto Layout, colour and text styles matching the CSS variables. Sharing set to "Anyone with the link – Viewer".
+- **Figma frames:** `What – Desktop` (1440x900) and `What – Mobile` (390x844). Named layers, Auto Layout, colour and text styles matching the CSS variables. Sharing set to "Anyone with the link – Viewer".
 
 ## 2. Brand and Visual Identity
 
@@ -59,6 +59,23 @@ The website should communicate:
 - Restrained use of decorative elements.
 - Consistent spacing and alignment.
 - Original colour system. Do not reuse the client reference boards' navy and teal.
+
+### Design system (Revision 4)
+
+Direction: modern luxury, in the spirit of an automotive editorial site. Warm ivory page, charcoal text, one restrained accent.
+
+| Token | Value | Use |
+|---|---|---|
+| Charcoal | `#171B1F` | Text, primary buttons, dark band and footer |
+| Warm Ivory | `#F7F5F0` | Page and header background |
+| Champagne Bronze | `#B58A56` | Small accents only: nav underline, quick-answer rule, button hover |
+| Mist | `#DCE2DF` | Alternate section background |
+| White | `#FFFFFF` | Quick answer, fact strip, cards |
+
+- No red or burgundy anywhere. Bronze is never used for small text (it does not meet contrast on ivory or white).
+- Typography: **Manrope** for headings and the wordmark; **Inter** for body text, navigation, labels, and buttons. No serif faces.
+- Shapes: pill buttons; rounded photographs and cards; hairline borders and soft shadows only.
+- Photography: the hero and category photographs are temporary placeholders until final images are chosen. The layout must crop any landscape or portrait photograph cleanly (`object-fit: cover`, adjustable crop focus).
 
 Avoid excessive gradients, unnecessary animations, and generic automotive templates.
 
@@ -132,9 +149,9 @@ Do not force keywords into headings or paragraphs.
 - Avoid imagery that looks like an ordinary car wash advertisement.
 
 **Desktop layout:**
-- Two-column split hero.
+- Two-column split hero on a warm ivory background.
 - Text content on the left.
-- Hero photograph on the right, fact strip overlapping its lower edge.
+- Large hero photograph on the right (about 55% of the width), fact strip overlapping its lower edge. The photograph is never a full-width background.
 - Balanced column proportions.
 - H1 must have strong visual prominence.
 - Jump links below the split.
@@ -333,7 +350,7 @@ Labels such as "Quick answer", fact-strip labels, and "In this article" are not 
 - Responsive CSS.
 - Reusable visual patterns across both pages.
 - Optimized image assets.
-- No unnecessary external dependencies.
+- No unnecessary external dependencies. The only external resource is the Google Fonts stylesheet for Manrope and Inter, with system fonts as the fallback.
 
 Claude and GitHub Copilot may determine the implementation details, provided they satisfy these requirements.
 
@@ -388,6 +405,15 @@ Claude and GitHub Copilot may determine the implementation details, provided the
 
 ## 12. Changes from the Original
 
+**Revision 4 (visual refinement):**
+- Replaced the graphite/silver/oxblood system with the palette in Section 2; removed all burgundy.
+- Replaced the serif display face with Manrope; body and navigation use Inter.
+- Larger hero photograph (wider column, taller crop); pill buttons; quick answer restyled as a white surface with a bronze rule instead of a thick left border.
+- Dark band for the "Want to Learn How" section now uses charcoal.
+- Content, headings, SEO elements, navigation, and structure are unchanged.
+
+**Revision 3:**
+
 - Hero: added meta row, quick answer card, secondary CTA, fact strip, and jump links.
 - Nav: removed the separate "Home" item; the wordmark is the home link.
 - Removed author and reviewer elements from the client's references, to avoid invented claims.
@@ -395,6 +421,6 @@ Claude and GitHub Copilot may determine the implementation details, provided the
 
 ---
 
-**Document Status:** Revision 3 — implementation specification  
+**Document Status:** Revision 4 — implementation specification  
 **Page Status:** Ready for implementation planning  
 **Next Dependency:** Corresponding HOW page requirements and shared design-system decisions.
