@@ -968,12 +968,16 @@ a {
   overflow: hidden;
   padding-block: clamp(3.5rem, 6vw, 5rem);
   background: var(--color-ink);
+  background-image: url("../images/how-hero-background.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
   color: var(--color-paper);
 }
 
 .how-hero::before {
   position: absolute;
-  z-index: 0;
+  z-index: 1;
   inset: 0;
   background-image:
     linear-gradient(rgba(247, 245, 240, 0.1) 1px, transparent 1px),
@@ -986,21 +990,16 @@ a {
 .how-hero::after {
   position: absolute;
   z-index: 0;
-  top: -45%;
-  left: -18%;
-  width: min(140vw, 72rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--color-ink-soft) 0%, transparent 72%);
+  inset: 0;
+  --reveal-y: 50%;
+  background-image: linear-gradient(rgba(23, 27, 31, 0.62), rgba(23, 27, 31, 0.62));
   content: "";
-  opacity: 0.75;
   pointer-events: none;
-  transform: translate3d(-12vw, -7vh, 0) scale(0.92);
 }
 
 .how-hero__grid {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: grid;
   align-items: center;
   gap: var(--space-6);
@@ -1092,6 +1091,7 @@ a {
 
 .how-overview h2 {
   margin: 0 0 var(--space-4);
+  color: var(--color-ink);
   font-size: var(--step-2);
 }
 
@@ -1200,22 +1200,16 @@ a {
   }
 }
 
-@keyframes how-glow-drift {
+@keyframes how-image-reveal {
   0%,
   100% {
-    transform: translate3d(-12vw, -7vh, 0) scale(0.92);
-  }
-
-  25% {
-    transform: translate3d(22vw, 8vh, 0) scale(1.05);
+    -webkit-mask-position: 100% var(--reveal-y);
+    mask-position: 100% var(--reveal-y);
   }
 
   50% {
-    transform: translate3d(65vw, -5vh, 0) scale(0.98);
-  }
-
-  75% {
-    transform: translate3d(38vw, 15vh, 0) scale(1.08);
+    -webkit-mask-position: 0% var(--reveal-y);
+    mask-position: 0% var(--reveal-y);
   }
 }
 
@@ -1226,14 +1220,56 @@ a {
   }
 
   .how-hero::after {
-    animation: how-glow-drift 22s ease-in-out infinite;
+    -webkit-mask-image: radial-gradient(circle clamp(8rem, 20vw, 18rem) at center, transparent 0 45%, #000 100%);
+    mask-image: radial-gradient(circle clamp(8rem, 20vw, 18rem) at center, transparent 0 45%, #000 100%);
+    -webkit-mask-size: 200% 180%;
+    mask-size: 200% 180%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: 100% var(--reveal-y);
+    mask-position: 100% var(--reveal-y);
+    animation: how-image-reveal 24s ease-in-out infinite;
   }
 }
 
 @media (max-width: 859.98px) {
+  .how-hero {
+    background-image: url("../images/how-hero-background.jpg");
+    background-position:
+      calc(50% + 345px - 12vw) calc(50% - 121px - 3.5vw);
+    background-size: auto 70%;
+    background-repeat: no-repeat;
+  }
+
   .how-hero::after {
-    top: -10%;
-    left: -22%;
+    --reveal-y: 80%;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(23, 27, 31, 0.62) 0%,
+        rgba(23, 27, 31, 0.62) 36%,
+        rgba(23, 27, 31, 0.86) 58%,
+        var(--color-ink) 76%
+      );
+  }
+}
+
+@media (max-width: 599.98px) {
+  .how-hero {
+    background-position: 28% center;
+    background-size: auto 100%;
+    background-repeat: no-repeat;
+  }
+
+  .how-hero::after {
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(23, 27, 31, 0.62) 0%,
+        rgba(23, 27, 31, 0.62) 32%,
+        rgba(23, 27, 31, 0.9) 44%,
+        var(--color-ink) 54%
+      );
   }
 }
 
