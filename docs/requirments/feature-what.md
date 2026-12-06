@@ -7,7 +7,7 @@
 **Primary Query:** What is car detailing?  
 **Search Intent:** Informational  
 **Priority:** High — Above-the-fold experience  
-**Revision:** 4 (original structure kept; changes marked in Section 12)
+**Revision:** 5 (visual refinements; changes marked in Section 12)
 
 ---
 
@@ -60,19 +60,19 @@ The website should communicate:
 - Consistent spacing and alignment.
 - Original colour system. Do not reuse the client reference boards' navy and teal.
 
-### Design system (Revision 4)
+### Design system (Revision 5)
 
-Direction: modern luxury, in the spirit of an automotive editorial site. Warm ivory page, charcoal text, one restrained accent.
+Direction: modern luxury, in the spirit of an automotive editorial site. Charcoal, warm ivory, and champagne bronze are the core brand colours; white and mist are supporting surface neutrals.
 
 | Token | Value | Use |
 |---|---|---|
-| Charcoal | `#171B1F` | Text, primary buttons, dark band and footer |
+| Charcoal | `#171B1F` | Text, primary buttons, dark band and footer; foreground text on bronze |
 | Warm Ivory | `#F7F5F0` | Page and header background |
-| Champagne Bronze | `#B58A56` | Small accents only: nav underline, quick-answer rule, button hover |
-| Mist | `#DCE2DF` | Alternate section background |
+| Champagne Bronze | `#B58A56` | Nav underline, quick-answer rule, button hover, and the Main Stages section background |
+| Mist | `#DCE2DF` | Supporting neutral for image placeholders or small UI states; not for large section backgrounds |
 | White | `#FFFFFF` | Quick answer, fact strip, cards |
 
-- No red or burgundy anywhere. Bronze is never used for small text (it does not meet contrast on ivory or white).
+- No red or burgundy anywhere. Do not use bronze as small foreground text on ivory or white. When bronze is used as a background, use charcoal foreground text for contrast.
 - Typography: **Manrope** for headings and the wordmark; **Inter** for body text, navigation, labels, and buttons. No serif faces.
 - Shapes: pill buttons; rounded photographs and cards; hairline borders and soft shadows only.
 - Photography: the hero and category photographs are temporary placeholders until final images are chosen. The layout must crop any landscape or portrait photograph cleanly (`object-fit: cover`, adjustable crop focus).
@@ -107,24 +107,25 @@ Do not force keywords into headings or paragraphs.
 **Brand:** Luxe Auto Detailing wordmark, linking to `./` (it acts as the home link).
 
 **Desktop navigation:**
-- What
-- How
-- Contact
-- Primary CTA: Get in Touch
+- Home → `index.html`
+- Services → `#` (temporary placeholder; no page in this phase)
+- Our Process → `how.html`
+- About → `#` (temporary placeholder; no page in this phase)
+- Get in Touch → `#contact` in the footer; style as the primary CTA
 
 **Mobile navigation:**
 - Brand remains visible.
 - Hamburger menu.
 - Navigation expands when activated.
-- All desktop navigation destinations remain accessible.
+- All five navigation items, including the CTA, remain accessible.
 
 **Requirements:**
-- Consistent header across WHAT and HOW pages.
-- Clear active-page indication (`aria-current="page"`).
+- Use the same navigation on WHAT and HOW pages; mark the current page with `aria-current="page"`.
 - Functional navigation links.
 - Accessible mobile menu.
 - Appropriate keyboard interaction.
-- Contact and Get in Touch both point to `#contact` in the footer.
+- Get in Touch is a link styled as a button and points to `#contact` in the footer.
+- Services and About are intentionally unimplemented placeholders for the current phase; replace their `#` destinations before public launch.
 
 ### Section 02 — Hero (Above the Fold)
 
@@ -220,6 +221,8 @@ A detailing service may involve several stages depending on the vehicle's condit
 - Three-column layout on desktop.
 - Stacked or compact layout on mobile.
 - Simple icons or restrained visual elements.
+- Champagne Bronze (`#B58A56`) full-width background, with Charcoal (`#171B1F`) text and icons.
+- Do not use white or softened secondary text on the bronze background.
 
 ### Section 05 — Why Is Car Detailing Important?
 
@@ -339,7 +342,7 @@ Labels such as "Quick answer", fact-strip labels, and "In this article" are not 
 - All CTA links and jump links must have valid destinations.
 - Contact links must not point to invented contact information.
 - Interactive elements must be keyboard accessible.
-- No dead buttons or misleading interactive elements.
+- No accidental dead links or misleading interactive elements. Services and About are documented temporary placeholders; replace them before public launch.
 
 ## 9. Technical Requirements
 
@@ -412,6 +415,10 @@ Claude and GitHub Copilot may determine the implementation details, provided the
 - Dark band for the "Want to Learn How" section now uses charcoal.
 - Content, headings, SEO elements, navigation, and structure are unchanged.
 
+**Revision 5 (palette refinement):**
+- Changed the Main Stages section background from Mist to Champagne Bronze, with Charcoal foreground text and icons.
+- Kept Mist as a supporting neutral for image placeholders or small UI states, not as a large-area background.
+
 **Revision 3:**
 
 - Hero: added meta row, quick answer card, secondary CTA, fact strip, and jump links.
@@ -421,6 +428,6 @@ Claude and GitHub Copilot may determine the implementation details, provided the
 
 ---
 
-**Document Status:** Revision 4 — implementation specification  
+**Document Status:** Revision 5 — implementation specification  
 **Page Status:** Ready for implementation planning  
 **Next Dependency:** Corresponding HOW page requirements and shared design-system decisions.

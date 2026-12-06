@@ -7,13 +7,13 @@
 
 /* 1. Variables ------------------------------------------------------------ */
 :root {
-  /* Colour: charcoal, warm ivory, champagne bronze, mist */
+  /* Core palette: charcoal, warm ivory, champagne bronze; mist is a supporting neutral */
   --color-paper: #F7F5F0;          /* Warm Ivory: page background */
   --color-surface: #FFFFFF;        /* White: cards and panels */
-  --color-mist: #DCE2DF;           /* Mist: alternate section background */
+  --color-mist: #DCE2DF;           /* Mist: supporting neutral for placeholders and small UI states */
   --color-ink: #171B1F;            /* Charcoal: text, buttons, dark sections */
   --color-ink-soft: #4A5056;       /* Charcoal, softened for secondary text */
-  --color-bronze: #B58A56;         /* Champagne Bronze: small accents only */
+  --color-bronze: #B58A56;         /* Champagne Bronze: accents and Main Stages section background */
   --color-line: rgba(23, 27, 31, 0.12);
   --color-line-strong: rgba(23, 27, 31, 0.3);
   --focus-color: var(--color-ink);
@@ -747,8 +747,10 @@ a {
   padding-block: var(--section-space);
 }
 
-.section--mist {
-  background: var(--color-mist);
+.section--bronze {
+  --color-ink-soft: var(--color-ink);
+  background: var(--color-bronze);
+  color: var(--color-ink);
 }
 
 .section__head {
