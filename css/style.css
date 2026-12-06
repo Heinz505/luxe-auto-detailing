@@ -929,11 +929,45 @@ a {
 
 /* 7. HOW page ------------------------------------------------------------- */
 .how-hero {
+  --focus-color: var(--color-paper);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding-block: clamp(3.5rem, 6vw, 5rem);
-  background: var(--color-paper);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.how-hero::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(247, 245, 240, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(247, 245, 240, 0.1) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  content: "";
+  pointer-events: none;
+}
+
+.how-hero::after {
+  position: absolute;
+  z-index: 0;
+  top: -45%;
+  left: -18%;
+  width: min(140vw, 72rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-ink-soft) 0%, transparent 72%);
+  content: "";
+  opacity: 0.75;
+  pointer-events: none;
+  transform: translate3d(-12vw, -7vh, 0) scale(0.92);
 }
 
 .how-hero__grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   align-items: center;
   gap: var(--space-6);
@@ -949,16 +983,16 @@ a {
   align-items: center;
   gap: var(--space-2) var(--space-4);
   margin-bottom: var(--space-5);
-  color: var(--color-ink-soft);
+  color: rgba(247, 245, 240, 0.76);
   font-size: var(--step--1);
 }
 
 .how-hero__meta .breadcrumb li + li::before {
-  color: var(--color-ink-soft);
+  color: rgba(247, 245, 240, 0.56);
 }
 
 .how-hero__meta .breadcrumb a:hover {
-  color: var(--color-ink);
+  color: var(--color-paper);
 }
 
 .how-meta {
@@ -983,6 +1017,7 @@ a {
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  color: var(--color-bronze);
 }
 
 .how-eyebrow::before {
@@ -998,17 +1033,19 @@ a {
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -0.035em;
+  color: var(--color-paper);
 }
 
 .how-hero__intro {
   max-width: 48ch;
   margin: 0 0 var(--space-5);
-  color: var(--color-ink-soft);
+  color: rgba(247, 245, 240, 0.82);
   font-size: var(--step-1);
   line-height: 1.55;
 }
 
 .how-overview {
+  --focus-color: var(--color-ink);
   padding: var(--space-5);
   background: var(--color-surface);
   border: 1px solid var(--color-line);
@@ -1026,9 +1063,22 @@ a {
 }
 
 .how-overview__list {
+  position: relative;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.how-overview__list::before {
+  position: absolute;
+  top: 1.75rem;
+  bottom: 1.75rem;
+  left: 1.125rem;
+  width: 1px;
+  background: var(--color-bronze);
+  content: "";
+  opacity: 0.65;
+  transform-origin: top;
 }
 
 .how-overview__list li + li {
@@ -1109,6 +1159,49 @@ a {
 
 .how-note p {
   margin: 0;
+}
+
+@keyframes how-path-draw {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes how-glow-drift {
+  0%,
+  100% {
+    transform: translate3d(-12vw, -7vh, 0) scale(0.92);
+  }
+
+  25% {
+    transform: translate3d(22vw, 8vh, 0) scale(1.05);
+  }
+
+  50% {
+    transform: translate3d(65vw, -5vh, 0) scale(0.98);
+  }
+
+  75% {
+    transform: translate3d(38vw, 15vh, 0) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .how-overview__list::before {
+    transform: scaleY(0);
+    animation: how-path-draw 850ms cubic-bezier(0.2, 0.7, 0.2, 1) 150ms forwards;
+  }
+
+  .how-hero::after {
+    animation: how-glow-drift 22s ease-in-out infinite;
+  }
+}
+
+@media (max-width: 859.98px) {
+  .how-hero::after {
+    top: -10%;
+    left: -22%;
+  }
 }
 
 @media (min-width: 860px) {
@@ -1217,5 +1310,6 @@ a {
   *::before,
   *::after {
     transition: none !important;
+    animation: none !important;
   }
 }
