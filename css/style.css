@@ -1040,7 +1040,6 @@ a {
 .how-eyebrow,
 .how-overview__eyebrow {
   margin: 0 0 var(--space-3);
-  color: var(--color-ink-soft);
   font-size: var(--step--1);
   font-weight: 600;
 }
@@ -1235,11 +1234,9 @@ a {
 
 @media (max-width: 859.98px) {
   .how-hero {
-    background-image: url("../images/how-hero-background.jpg");
     background-position:
       calc(50% + 345px - 12vw) calc(50% - 121px - 3.5vw);
     background-size: auto 70%;
-    background-repeat: no-repeat;
   }
 
   .how-hero::after {
@@ -1259,7 +1256,6 @@ a {
   .how-hero {
     background-position: 28% center;
     background-size: auto 100%;
-    background-repeat: no-repeat;
   }
 
   .how-hero::after {
