@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Luxe Auto Detailing — shared stylesheet (WHAT page + shared components)
+   Luxe Auto Detailing — shared stylesheet (WHAT and HOW pages + shared components)
    Design direction: modern luxury, warm ivory, charcoal, champagne bronze.
-   Contents: 1 Variables · 2 Base · 3 Buttons · 4 Header · 5 Hero
-             6 Sections · 7 Footer · 8 Motion preferences
+   Contents: 1 Variables · 2 Base · 3 Buttons · 4 Header · 5 WHAT hero
+             6 Shared sections · 7 HOW page · 8 Footer · 9 Motion preferences
    ========================================================================== */
 
 /* 1. Variables ------------------------------------------------------------ */
@@ -960,7 +960,344 @@ a {
   }
 }
 
-/* 7. Footer --------------------------------------------------------------- */
+/* 7. HOW page ------------------------------------------------------------- */
+.how-hero {
+  --focus-color: var(--color-paper);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(3.5rem, 6vw, 5rem);
+  background: var(--color-ink);
+  background-image: url("../images/how-hero-background.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: var(--color-paper);
+}
+
+.how-hero::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(247, 245, 240, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(247, 245, 240, 0.1) 1px, transparent 1px);
+  background-size: 3rem 3rem;
+  content: "";
+  pointer-events: none;
+}
+
+.how-hero::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  --reveal-y: 50%;
+  background-image: linear-gradient(rgba(23, 27, 31, 0.62), rgba(23, 27, 31, 0.62));
+  content: "";
+  pointer-events: none;
+}
+
+.how-hero__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.how-hero__content {
+  max-width: 40rem;
+}
+
+.how-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-5);
+  color: rgba(247, 245, 240, 0.76);
+  font-size: var(--step--1);
+}
+
+.how-hero__meta .breadcrumb li + li::before {
+  color: rgba(247, 245, 240, 0.56);
+}
+
+.how-hero__meta .breadcrumb a:hover {
+  color: var(--color-paper);
+}
+
+.how-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+}
+
+.how-meta p {
+  margin: 0;
+}
+
+.how-eyebrow,
+.how-overview__eyebrow {
+  margin: 0 0 var(--space-3);
+  color: var(--color-ink-soft);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.how-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-bronze);
+}
+
+.how-eyebrow::before {
+  content: "";
+  width: 1.75rem;
+  height: 2px;
+  background: var(--color-bronze);
+}
+
+.how-hero h1 {
+  margin: 0 0 var(--space-4);
+  font-size: var(--step-4);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--color-paper);
+}
+
+.how-hero__intro {
+  max-width: 48ch;
+  margin: 0 0 var(--space-5);
+  color: rgba(247, 245, 240, 0.82);
+  font-size: var(--step-1);
+  line-height: 1.55;
+}
+
+.how-overview {
+  --focus-color: var(--color-paper);
+  padding: var(--space-5);
+  background: rgba(23, 27, 31, 0.7);
+  border: 1px solid rgba(247, 245, 240, 0.4);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 36px -24px rgba(23, 27, 31, 0.28);
+}
+
+.how-overview__eyebrow {
+  margin-bottom: var(--space-2);
+  color: var(--color-mist);
+}
+
+.how-overview h2 {
+  margin: 0 0 var(--space-4);
+  color: var(--color-paper);
+  font-size: var(--step-2);
+}
+
+.how-overview__list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how-overview__list::before {
+  position: absolute;
+  top: 1.75rem;
+  bottom: 1.75rem;
+  left: 1.125rem;
+  width: 1px;
+  background: var(--color-bronze);
+  content: "";
+  opacity: 0.65;
+  transform-origin: top;
+}
+
+.how-overview__list li + li {
+  border-top: 2px solid rgba(247, 245, 240, 0.7);
+}
+
+.how-overview__link {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 3.5rem;
+  padding-block: var(--space-2);
+  color: var(--color-paper);
+  font-size: var(--step--1);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.how-overview__link:hover {
+  color: var(--color-bronze);
+}
+
+.how-overview__number,
+.how-step__number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-bronze);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--step--1);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.how-steps {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 58rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.how-step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+}
+
+.how-step h3 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--step-1);
+}
+
+.how-step p {
+  margin: 0;
+  color: var(--color-ink-soft);
+}
+
+.how-note {
+  max-width: 58rem;
+  margin: var(--space-6) auto 0;
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface);
+  border-left: 3px solid var(--color-bronze);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.how-note p {
+  margin: 0;
+}
+
+@keyframes how-path-draw {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes how-image-reveal {
+  0%,
+  100% {
+    -webkit-mask-position: 100% var(--reveal-y);
+    mask-position: 100% var(--reveal-y);
+  }
+
+  50% {
+    -webkit-mask-position: 0% var(--reveal-y);
+    mask-position: 0% var(--reveal-y);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .how-overview__list::before {
+    transform: scaleY(0);
+    animation: how-path-draw 850ms cubic-bezier(0.2, 0.7, 0.2, 1) 150ms forwards;
+  }
+
+  .how-hero::after {
+    -webkit-mask-image: radial-gradient(circle clamp(8rem, 20vw, 18rem) at center, transparent 0 45%, #000 100%);
+    mask-image: radial-gradient(circle clamp(8rem, 20vw, 18rem) at center, transparent 0 45%, #000 100%);
+    -webkit-mask-size: 200% 180%;
+    mask-size: 200% 180%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: 100% var(--reveal-y);
+    mask-position: 100% var(--reveal-y);
+    animation: how-image-reveal 24s ease-in-out infinite;
+  }
+}
+
+@media (max-width: 859.98px) {
+  .how-hero {
+    background-image: url("../images/how-hero-background.jpg");
+    background-position:
+      calc(50% + 345px - 12vw) calc(50% - 121px - 3.5vw);
+    background-size: auto 70%;
+    background-repeat: no-repeat;
+  }
+
+  .how-hero::after {
+    --reveal-y: 80%;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(23, 27, 31, 0.62) 0%,
+        rgba(23, 27, 31, 0.62) 36%,
+        rgba(23, 27, 31, 0.86) 58%,
+        var(--color-ink) 76%
+      );
+  }
+}
+
+@media (max-width: 599.98px) {
+  .how-hero {
+    background-position: 28% center;
+    background-size: auto 100%;
+    background-repeat: no-repeat;
+  }
+
+  .how-hero::after {
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(23, 27, 31, 0.62) 0%,
+        rgba(23, 27, 31, 0.62) 32%,
+        rgba(23, 27, 31, 0.9) 44%,
+        var(--color-ink) 54%
+      );
+  }
+}
+
+@media (min-width: 860px) {
+  .how-hero__grid {
+    grid-template-columns: minmax(0, 0.95fr) minmax(24rem, 1.05fr);
+    gap: var(--space-8);
+  }
+}
+
+@media (max-width: 359.98px) {
+  .how-overview {
+    padding: var(--space-4);
+  }
+
+  .how-step {
+    grid-template-columns: 2rem 1fr;
+    gap: var(--space-3);
+    padding: var(--space-4);
+  }
+
+  .how-step__number {
+    width: 2rem;
+  }
+}
+
+/* 8. Footer --------------------------------------------------------------- */
 .site-footer {
   --focus-color: #fff;
   padding-block: var(--space-7) var(--space-5);
@@ -1031,7 +1368,7 @@ a {
   }
 }
 
-/* 8. Motion preferences --------------------------------------------------- */
+/* 9. Motion preferences --------------------------------------------------- */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -1043,5 +1380,6 @@ a {
   *::before,
   *::after {
     transition: none !important;
+    animation: none !important;
   }
 }
