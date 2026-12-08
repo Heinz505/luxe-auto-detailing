@@ -45,7 +45,7 @@ Keep the accessible mobile menu and keyboard behavior from the shared script.
 **Introduction:** Work from the wheels and exterior to the interior, using clean tools and products suited to each surface. Follow product directions and adjust the process to your vehicle's condition.
 **Primary CTA:** Explore the steps → `#steps`
 
-Place the introductory content and a white "The process at a glance" panel side by side on desktop. Stack them on mobile. The overview lists five links to the detailed steps.
+Place the introductory content and a translucent charcoal "The process at a glance" panel side by side on desktop. Stack them on mobile. The overview lists five links to the detailed steps.
 
 ### Section 03 — Detailed steps
 
@@ -89,7 +89,7 @@ Reuse the WHAT page footer. The header CTA points to the footer's `#contact` anc
 - On mobile, stack the hero content and overview; avoid horizontal overflow.
 - Keep all overview links and calls to action keyboard-accessible with visible focus.
 - Preserve the shared skip link, accessible navigation toggle, Escape-to-close behavior, and mobile-menu link behavior.
-- Keep body text readable and ensure the charcoal text remains legible on all supporting surfaces.
+- Keep text legible against every background and supporting surface.
 
 ## 7. Acceptance Checks
 
