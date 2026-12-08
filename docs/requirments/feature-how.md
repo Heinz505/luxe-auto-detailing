@@ -73,7 +73,7 @@ Reuse the WHAT page footer. The header CTA points to the footer's `#contact` anc
 - Meta description: `Learn how to detail a car, from preparing your tools and washing the exterior to refreshing the interior and checking the finish.`
 - Use one H1, followed by descriptive section headings and step headings.
 - Include a visible Home / How to Detail a Car breadcrumb and matching `BreadcrumbList` structured data.
-- Use a unique canonical URL ending in `/how/`; replace the `.example` domain with the live domain before publishing.
+- Use a unique canonical URL matching the deployed route, `https://heinz505.github.io/luxe-auto-detailing/how.html`, and keep the breadcrumb structured data aligned.
 - Use stable IDs: `#steps`, `#step-prepare`, `#step-wheels`, `#step-exterior`, `#step-finish`, and `#step-interior`.
 - Display the updated date and a realistic reading-time estimate.
 
